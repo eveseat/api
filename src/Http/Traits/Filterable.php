@@ -22,6 +22,7 @@
 
 namespace Seat\Api\Http\Traits;
 
+use DateTimeZone;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
@@ -41,22 +42,75 @@ trait Filterable
      */
     protected function applyFilters(Request $request, Builder $query)
     {
-        $regex = "/((?'field'[a-z_]+)\s+(?'operator'eq|ne|gt|lt|ge|le)\s+(?'value'(?>'[a-z0-9_\s]+')|(?>[a-z0-9_]+))(\s+(?'join'and|or))?)+/";
-        if (preg_match_all($regex, $request->query('$filter', ''), $filters) === false)
+        $filter = $request->query('$filter') ?? '';
+
+        // postgresql cuts a value at a null byte
+        if (! is_string($filter) || str_contains($filter, "\0"))
+            abort(400, 'Invalid $filter.');
+
+        if ($filter === '')
             return $query;
 
-        $groups = count($filters['field']);
+        $offset = 0;
+        $this->readToken('', $filter, $offset);
+        $this->applyExpression($query, $filter, $offset);
 
-        for ($i = 0; $i < $groups; $i++) {
-            $field = $filters['field'][$i];
-            $operator = $filters['operator'][$i];
-            $value = $filters['value'][$i];
-            $join = $i > 0 ? $filters['join'][$i - 1] : 'and';
-
-            $this->addFilter($query, $field, $operator, $value, $join);
-        }
+        // whatever can't be read must not be skipped, that would return more rows than asked for
+        if ($offset < strlen($filter))
+            abort(400, 'Invalid $filter.');
 
         return $query;
+    }
+
+    /**
+     * Apply conditions and bracketed groups, up to the end of the filter or a closing bracket.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  string  $filter
+     * @param  int  $offset
+     */
+    private function applyExpression(Builder $query, string $filter, int &$offset)
+    {
+        // an unencoded + in the url is received as a space, so a date-time can have one before its offset
+        $value = "'(?:[^']|'')*+'|\d{4}-\d{2}-\d{2}[Tt][\d:.]+ \d{2}(?::?\d{2})?\b|[\w.:+-]+";
+        $condition = "(?'field'[a-z_]+)\s+(?'operator'eq|ne|gt|lt|ge|le)\s+(?'value'$value)";
+        $join = 'and';
+
+        do {
+            if ($this->readToken('\(', $filter, $offset)) {
+                $query->where(function ($group) use ($filter, &$offset) {
+                    $this->applyExpression($group, $filter, $offset);
+                }, null, null, $join);
+
+                if (! $this->readToken('\)', $filter, $offset))
+                    abort(400, 'Invalid $filter.');
+            } elseif ($match = $this->readToken($condition, $filter, $offset)) {
+                $this->addFilter($query, $match['field'], $match['operator'], $match['value'], $join);
+            } else {
+                abort(400, 'Invalid $filter.');
+            }
+
+            $match = $this->readToken("(?'join'(?i:and|or))\b", $filter, $offset);
+            $join = strtolower($match['join'] ?? '');
+        } while ($join !== '');
+    }
+
+    /**
+     * Read a token and the spaces after it, and move the offset past them.
+     *
+     * @param  string  $pattern
+     * @param  string  $filter
+     * @param  int  $offset
+     * @return array|null
+     */
+    private function readToken(string $pattern, string $filter, int &$offset): ?array
+    {
+        if (! preg_match("/\G$pattern\s*/u", $filter, $match, 0, $offset))
+            return null;
+
+        $offset += strlen($match[0]);
+
+        return $match;
     }
 
     /**
@@ -70,12 +124,36 @@ trait Filterable
      */
     protected function addFilter(Builder $query, string $field, string $operator, $value, ?string $join = 'and')
     {
-        $value = rtrim(ltrim($value, '\''), '\'');
+        // quoted values escape an apostrophe by doubling it
+        if (str_starts_with($value, "'"))
+            $value = str_replace("''", "'", substr($value, 1, -1));
+
+        $value = $this->convertToUtc($value);
 
         if ($join == 'and')
             $query->where($field, $this->odataOperatorToQueryOperator($operator), $value);
         else
             $query->orWhere($field, $this->odataOperatorToQueryOperator($operator), $value);
+    }
+
+    /**
+     * Dates are stored in UTC, and MariaDB ignores the offset of a date-time.
+     *
+     * @param  string  $value
+     * @return string
+     */
+    private function convertToUtc(string $value): string
+    {
+        if (! preg_match('/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?) ?(Z|[+ -]\d{2}(?::?\d{2})?)$/Di', $value, $match))
+            return $value;
+
+        $date = date_create($match[1] . 'T' . $match[2] . str_replace(' ', '+', $match[3]));
+
+        // impossible dates such as 30 february only raise a warning
+        if ($date === false || ! empty(date_get_last_errors()['warning_count']) || abs($date->getOffset()) >= 86400)
+            abort(400, 'Invalid $filter.');
+
+        return $date->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s.u');
     }
 
     /**
