@@ -3,7 +3,7 @@
 /*
  * This file is part of SeAT
  *
- * Copyright (C) 2015 to 2022 Leon Jacobs
+ * Copyright (C) 2015 to present Leon Jacobs
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,28 +22,19 @@
 
 namespace Seat\Api\Http\Resources;
 
-use Illuminate\Http\Resources\Json\Resource;
+use OpenApi\Attributes as OA;
+use Seat\Api\Http\Resources\Json\JsonResource;
 
-/**
- * Class PermissionResource.
- *
- * @package Seat\Api\Http\Resources
- *
- * @OA\Schema(
- *     title="PermissionResource",
- *     schema="PermissionResource",
- *     description="Permission Resource"
- * )
- *
- * @OA\Property(property="title", type="string", description="Permission technical name"),
- * @OA\Property(property="filters", type="object", description="Entities to which the permission is limited")
- */
-class PermissionResource extends Resource
+class PermissionResource extends JsonResource
 {
     /**
      * @param  \Illuminate\Http\Request  $request
      * @return array
      */
+    #[OA\Schema(schema: 'PermissionResource', title: 'PermissionResource', description: 'Permission Resource', properties: [
+        new OA\Property(property: 'title', description: 'Permission technical name', type: 'string'),
+        new OA\Property(property: 'filters', description: 'Entities to which the permission is limited', type: 'object'),
+    ])]
     public function toArray($request)
     {
         return [

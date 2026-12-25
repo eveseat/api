@@ -3,7 +3,7 @@
 /*
  * This file is part of SeAT
  *
- * Copyright (C) 2015 to 2022 Leon Jacobs
+ * Copyright (C) 2015 to present Leon Jacobs
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,15 +22,10 @@
 
 namespace Seat\Api\Http\Resources;
 
-use Illuminate\Http\Resources\Json\Resource;
 use Illuminate\Support\Arr;
+use Seat\Api\Http\Resources\Json\JsonResource;
 
-/**
- * Class CorporationHistoryResource.
- *
- * @package Seat\Api\Http\Resources
- */
-class CorporationHistoryResource extends Resource
+class CorporationHistoryResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

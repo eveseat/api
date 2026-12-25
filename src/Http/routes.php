@@ -3,7 +3,7 @@
 /*
  * This file is part of SeAT
  *
- * Copyright (C) 2015 to 2022 Leon Jacobs
+ * Copyright (C) 2015 to present Leon Jacobs
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -30,31 +30,31 @@ Route::group([
 
         // Http Routes to the API Key Administration Section
         Route::group([
-            'namespace'  => 'Admin',
+            'namespace' => 'Admin',
             'middleware' => ['auth', 'can:global.superuser'],
-            'prefix'     => 'api-admin',
+            'prefix' => 'api-admin',
         ], function () {
             Route::get('/')
-                ->name('api-admin.list')
+                ->name('seatcore::api-admin.list')
                 ->uses('ApiAdminController@listTokens');
 
             Route::post('/')
-                ->name('api-admin.token.create')
+                ->name('seatcore::api-admin.token.create')
                 ->uses('ApiAdminController@generateToken');
             Route::get('/logs/{token_id}')
-                ->name('api-admin.token.logs')
+                ->name('seatcore::api-admin.token.logs')
                 ->uses('ApiAdminController@show');
             Route::get('/delete/{token_id}')
-                ->name('api-admin.token.delete')
+                ->name('seatcore::api-admin.token.delete')
                 ->uses('ApiAdminController@deleteToken');
         });
     });
 
     // Http Routes to the SeAT API itself
     Route::group([
-        'namespace'  => 'Api',
+        'namespace' => 'Api',
         'middleware' => ['api.request', 'api.auth'],
-        'prefix'     => 'api',
+        'prefix' => 'api',
     ], function () {
 
         // The version 2 API :D
@@ -68,6 +68,9 @@ Route::group([
                 Route::get('/')->uses('UserController@getUsers');
                 Route::get('/{user_id}')->uses('UserController@show')->where(['user_id' => '[0-9]+']);
 
+                Route::post('/{user_id}/activate')->uses('UserController@postActivateUser');
+                Route::post('/{user_id}/deactivate')->uses('UserController@postDeactivateUser');
+
                 Route::get('/configured-scopes')->uses('UserController@getConfiguredScopes');
             });
 
@@ -77,6 +80,8 @@ Route::group([
                 Route::post('/')->uses('SquadController@store');
                 Route::put('/{squad_id}')->uses('SquadController@update');
                 Route::delete('/{squad_id}')->uses('SquadController@destroy');
+                Route::post('/{squad_id}/add/{user_id}')->uses('SquadController@addUser');
+                Route::post('/{squad_id}/remove/{user_id}')->uses('SquadController@removeUser');
             });
 
             Route::group(['prefix' => 'roles'], function () {
@@ -134,6 +139,11 @@ Route::group([
                 Route::get('/structures/{corporation_id}')->uses('CorporationController@getStructures');
                 Route::get('/wallet-journal/{corporation_id}')->uses('CorporationController@getWalletJournal');
                 Route::get('/wallet-transactions/{corporation_id}')->uses('CorporationController@getWalletTransactions');
+            });
+
+            Route::group(['prefix' => 'alliance'], function () {
+
+                Route::get('/contacts/{alliance_id}')->uses('AllianceController@getContacts');
             });
         });
 

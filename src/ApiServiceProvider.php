@@ -3,7 +3,7 @@
 /*
  * This file is part of SeAT
  *
- * Copyright (C) 2015 to 2022 Leon Jacobs
+ * Copyright (C) 2015 to present Leon Jacobs
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -75,14 +75,10 @@ class ApiServiceProvider extends AbstractSeatPlugin
             __DIR__ . '/Http/Resources',
         ]);
 
-        config(['l5-swagger.swagger_version' => '3.0']);
-
         // Use base host configured in the .env file for the swagger host.
-        config(['l5-swagger.constants.L5_SWAGGER_CONST_HOST' => sprintf('%s/api', config('app.url'))]);
-
-        // SwaggerUI long description.
         config([
-            'l5-swagger.constants.L5_SWAGGER_DESCRIPTION' => 'SeAT API Documentation. All endpoints require an API key.',
+            'l5-swagger.defaults.securityDefinitions.security' => [['ApiKeyAuth' => []]],
+            'l5-swagger.defaults.constants.L5_SWAGGER_CONST_HOST' => sprintf('%s/api', config('app.url')),
         ]);
     }
 
@@ -97,7 +93,7 @@ class ApiServiceProvider extends AbstractSeatPlugin
     /**
      * Include the middleware needed.
      *
-     * @param $router
+     * @param  $router
      */
     public function add_middleware($router)
     {

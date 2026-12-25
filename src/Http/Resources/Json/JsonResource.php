@@ -3,7 +3,7 @@
 /*
  * This file is part of SeAT
  *
- * Copyright (C) 2015 to 2022 Leon Jacobs
+ * Copyright (C) 2015 to present Leon Jacobs
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,31 +20,16 @@
  * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-namespace Seat\Api\Http\Resources;
+namespace Seat\Api\Http\Resources\Json;
 
-use Illuminate\Http\Resources\Json\Resource;
-use Illuminate\Support\Arr;
-
-/**
- * Class JumpcloneResource.
- *
- * @package Seat\Api\Http\Resources
- */
-class JumpcloneResource extends Resource
+class JsonResource extends \Illuminate\Http\Resources\Json\JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return array
-     */
-    public function toArray($request)
+    public static function collection($resource)
     {
-
-        $definition = parent::toArray($request);
-
-        Arr::forget($definition, 'character_id');
-
-        return $definition;
+        return tap(new AnonymousResourceCollection($resource, static::class), function ($collection) {
+            if (property_exists(static::class, 'preserveKeys')) {
+                $collection->preserveKeys = (new static([]))->preserveKeys === true;
+            }
+        });
     }
 }

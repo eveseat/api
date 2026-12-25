@@ -3,7 +3,7 @@
 /*
  * This file is part of SeAT
  *
- * Copyright (C) 2015 to 2022 Leon Jacobs
+ * Copyright (C) 2015 to present Leon Jacobs
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,6 +22,7 @@
 
 namespace Seat\Api\Http\DataTables;
 
+use Illuminate\Http\JsonResponse;
 use Seat\Api\Models\ApiTokenLog;
 use Yajra\DataTables\Services\DataTable;
 
@@ -37,7 +38,7 @@ class ApiTokenLogDataTable extends DataTable
      *
      * @throws \Exception
      */
-    public function ajax()
+    public function ajax(): JsonResponse
     {
         return datatables()
             ->eloquent($this->applyScopes($this->query()))
@@ -50,7 +51,7 @@ class ApiTokenLogDataTable extends DataTable
             ->addRowAttr('class', function ($row) {
                 return $row->action == 'deny' ? 'text-danger' : '';
             })
-            ->make(true);
+            ->toJson();
     }
 
     /**
