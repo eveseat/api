@@ -96,7 +96,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -141,7 +141,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return ContactResource::collection($query->paginate()->appends(request()->except('page')));
+        return ContactResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -189,7 +189,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return ContractResource::collection($query->paginate()->appends(request()->except('page')));
+        return ContractResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -234,7 +234,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return CorporationHistoryResource::collection($query->paginate()->appends(request()->except('page')));
+        return CorporationHistoryResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -279,7 +279,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return IndustryResource::collection($query->paginate()->appends(request()->except('page')));
+        return IndustryResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -324,7 +324,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JumpCloneResource::collection($query->paginate());
+        return JumpCloneResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -373,7 +373,7 @@ class CharacterController extends ApiController
                 })->orWhere('from', $character_id);
             });
 
-        return MailResource::collection($query->paginate()->appends(request()->except('page')));
+        return MailResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -419,7 +419,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -464,7 +464,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return NotificationResource::collection($query->paginate()->appends(request()->except('page')));
+        return NotificationResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -545,7 +545,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -590,7 +590,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -636,7 +636,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -682,6 +682,6 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->withQueryString());
     }
 }

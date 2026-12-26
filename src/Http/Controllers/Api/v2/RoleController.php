@@ -74,7 +74,7 @@ class RoleController extends ApiController
     public function getIndex(): AnonymousResourceCollection
     {
 
-        return JsonResource::collection(Role::paginate());
+        return JsonResource::collection(Role::paginate()->withQueryString());
     }
 
     #[OA\Get(

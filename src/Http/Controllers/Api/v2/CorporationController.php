@@ -94,7 +94,7 @@ class CorporationController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -140,7 +140,7 @@ class CorporationController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return ContactResource::collection($query->paginate()->appends(request()->except('page')));
+        return ContactResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -186,7 +186,7 @@ class CorporationController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return ContractResource::collection($query->paginate()->appends(request()->except('page')));
+        return ContractResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -232,7 +232,7 @@ class CorporationController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return IndustryResource::collection($query->paginate()->appends(request()->except('page')));
+        return IndustryResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -278,7 +278,7 @@ class CorporationController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -324,7 +324,7 @@ class CorporationController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return MemberTrackingResource::collection($query->paginate()->appends(request()->except('page')));
+        return MemberTrackingResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -400,7 +400,7 @@ class CorporationController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -446,7 +446,7 @@ class CorporationController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->withQueryString());
     }
 
     #[OA\Get(
@@ -492,6 +492,6 @@ class CorporationController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->withQueryString());
     }
 }

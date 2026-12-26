@@ -79,6 +79,6 @@ class AllianceController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return ContactResource::collection($query->paginate()->appends(request()->except('page')));
+        return ContactResource::collection($query->paginate()->withQueryString());
     }
 }
