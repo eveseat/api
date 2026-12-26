@@ -96,7 +96,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->appends(request()->except('page')));
     }
 
     #[OA\Get(
@@ -324,7 +324,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JumpCloneResource::collection($query->paginate());
+        return JumpCloneResource::collection($query->paginate()->appends(request()->except('page')));
     }
 
     #[OA\Get(
@@ -419,7 +419,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->appends(request()->except('page')));
     }
 
     #[OA\Get(
@@ -545,7 +545,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->appends(request()->except('page')));
     }
 
     #[OA\Get(
@@ -590,7 +590,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->appends(request()->except('page')));
     }
 
     #[OA\Get(
@@ -636,7 +636,7 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->appends(request()->except('page')));
     }
 
     #[OA\Get(
@@ -682,6 +682,6 @@ class CharacterController extends ApiController
                 $this->applyFilters(request(), $sub_query);
             });
 
-        return JsonResource::collection($query->paginate());
+        return JsonResource::collection($query->paginate()->appends(request()->except('page')));
     }
 }
