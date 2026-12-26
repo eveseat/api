@@ -61,7 +61,7 @@ class SquadController extends ApiController
     )]
     public function index(): AnonymousResourceCollection
     {
-        return SquadResource::collection(Squad::paginate()->appends(request()->except('page')));
+        return SquadResource::collection(Squad::paginate()->withQueryString());
     }
 
     #[OA\Get(

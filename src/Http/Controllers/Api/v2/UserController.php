@@ -60,7 +60,7 @@ class UserController extends ApiController
     )]
     public function getUsers(): AnonymousResourceCollection
     {
-        return UserResource::collection(User::paginate()->appends(request()->except('page')));
+        return UserResource::collection(User::paginate()->withQueryString());
     }
 
     #[OA\Get(
