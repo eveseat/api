@@ -46,7 +46,7 @@ class NewSquad extends FormRequest
     {
         return [
             'name' => 'required|string|unique:squads,name',
-            'type' => 'required|in:auto,manual,hidden',
+            'type' => 'required|in:auto,manual,hidden,hidden-auto',
             'description' => 'required|string',
             'logo' => 'base64image',
         ];

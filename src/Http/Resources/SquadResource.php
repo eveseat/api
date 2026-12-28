@@ -36,7 +36,7 @@ use Seat\Api\Http\Resources\Json\JsonResource;
     description: 'Squad Resource',
     properties: [
         new OA\Property(property: 'id', description: 'The unique identifier', type: 'integer'),
-        new OA\Property(property: 'type', description: 'The Squad management type', type: 'string', enum: ['manual', 'auto', 'hidden']),
+        new OA\Property(property: 'type', description: 'The Squad management type', type: 'string', enum: ['manual', 'auto', 'hidden', 'hidden-auto']),
         new OA\Property(property: 'name', description: 'The Squad name', type: 'string'),
         new OA\Property(property: 'logo', description: 'The Squad Logo', type: 'string'),
         new OA\Property(property: 'description', description: 'The squad description', type: 'string'),
