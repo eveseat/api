@@ -109,7 +109,7 @@ class SquadController extends ApiController
         requestBody: new OA\RequestBody(
             content: new OA\MediaType(mediaType: 'application/json', schema: new OA\Schema(required: ['name', 'type', 'description'], properties: [
                 new OA\Property(property: 'name', description: 'Squad name', type: 'string'),
-                new OA\Property(property: 'type', description: 'Squad type', type: 'string', enum: ['hidden', 'manual', 'auto']),
+                new OA\Property(property: 'type', description: 'Squad type', type: 'string', enum: ['hidden', 'manual', 'auto', 'hidden-auto']),
                 new OA\Property(property: 'description', description: 'Squad description', type: 'string'),
                 new OA\Property(property: 'logo', description: 'Squad logo', type: 'string', format: 'byte'),
             ]))
@@ -138,6 +138,7 @@ class SquadController extends ApiController
         $squad->name = $request->get('name');
         $squad->type = $request->get('type');
         $squad->description = $request->description;
+        $squad->filters = '{}';
 
         if ($request->has('logo'))
             $squad->logo = $request->get('logo');
